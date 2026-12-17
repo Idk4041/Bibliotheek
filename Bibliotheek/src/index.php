@@ -1,14 +1,12 @@
+
 <?php
 // Startpagina voor studenten: boek zoeken en kiezen.
 require 'partials/functies.php';
 $conn = require 'partials/dbconnection.php';
 
 $zoek = trim($_GET['zoek'] ?? '');
-$patroon = '%' . addcslashes($zoek, '%_\\') . '%';
-$stmt = $conn->prepare('SELECT * FROM boek WHERE titel LIKE ? OR auteur LIKE ? ORDER BY titel');
-$stmt->bind_param('ss', $patroon, $patroon);
-$stmt->execute();
-$boeken = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+// TODO: filteren op titel en auteur.
+$boeken = $conn->query('SELECT * FROM boek ORDER BY titel')->fetch_all(MYSQLI_ASSOC);
 
 kop('Boek lenen');
 ?>

@@ -6,15 +6,8 @@ $conn = require 'partials/dbconnection.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_controle();
-    $id = (int) ($_POST['uitlening_id'] ?? 0);
-
-    // Inleverdatum zetten en het boek weer vrijgeven.
-    $stmt = $conn->prepare("UPDATE uitlening u JOIN boek b ON b.boek_id = u.boek_id
-        SET u.inleverdatum = CURDATE(), b.status = 'beschikbaar'
-        WHERE u.uitlening_id = ? AND u.inleverdatum IS NULL");
-    $stmt->bind_param('i', $id);
-    $stmt->execute();
-    header('Location: admin.php');
+    // TODO: inleverdatum opslaan en boek weer vrijgeven.
+    header('Location: admin.php?melding=inleveren');
     exit;
 }
 
@@ -24,6 +17,9 @@ $uitleningen = $conn->query('SELECT u.uitlening_id, u.studentnummer, u.uitleenda
 
 kop('Uitleningen');
 ?>
+<?php if (($_GET['melding'] ?? '') === 'inleveren'): ?>
+  <p class="fout">Inleveren is nog niet beschikbaar.</p>
+<?php endif; ?>
 <?php if (!$uitleningen): ?>
   <p>Er zijn nu geen boeken uitgeleend.</p>
 <?php else: ?>
